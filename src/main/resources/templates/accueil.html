@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Application TP Spring Boot — Gestion de produits et blog avec commentaires">
+    <title>TP Spring Boot — Accueil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- ===== BARRE DE NAVIGATION ===== -->
+    <nav class="barre-nav">
+        <a href="/" class="nav-logo">🌿 <span>TP Spring Boot</span></a>
+        <ul class="nav-liens">
+            <li><a href="/" class="actif">Accueil</a></li>
+            <li><a href="/products">Produits</a></li>
+            <li><a href="/blog">Blog</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HÉROS ===== -->
+    <section class="heros">
+        <span class="heros-badge">🎓 Travaux Pratiques</span>
+        <h1><span class="heros-gradient-texte">TP Spring Boot</span></h1>
+        <p>Application web complète avec gestion de produits, blog et commentaires.
+           Réalisée par <strong>Chighaly Khairy</strong> — Matricule <strong>C25496</strong>.</p>
+        <div class="heros-boutons">
+            <a href="/products" class="btn btn-primaire btn-lg" id="btn-produits">🛒 Gérer les Produits</a>
+            <a href="/blog" class="btn btn-secondaire btn-lg" id="btn-blog">📰 Voir le Blog</a>
+        </div>
+    </section>
+
+    <!-- ===== CARTES DES TP ===== -->
+    <main class="conteneur-principal">
+        <div class="grille-articles" style="max-width: 800px; margin: 0 auto;">
+
+            <div class="carte" id="carte-tp1">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛒</div>
+                <h3>TP 1 — Gestion des Produits</h3>
+                <p class="texte-muted" style="margin: 0.75rem 0 1.25rem;">
+                    Catalogue complet avec ajout, modification et suppression de produits.
+                    API REST disponible sur <code style="color: var(--couleur-primaire-clair);">/api/produits</code>.
+                </p>
+                <div class="flex gap-1" style="flex-wrap: wrap;">
+                    <span class="badge badge-primaire">CRUD</span>
+                    <span class="badge badge-primaire">REST API</span>
+                    <span class="badge badge-primaire">Validation</span>
+                </div>
+                <div style="margin-top: 1.25rem;">
+                    <a href="/products" class="btn btn-primaire" id="lien-produits">Accéder →</a>
+                </div>
+            </div>
+
+            <div class="carte" id="carte-tp2">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📰</div>
+                <h3>TP 2 — Blog avec Commentaires</h3>
+                <p class="texte-muted" style="margin: 0.75rem 0 1.25rem;">
+                    Publication d'articles, gestion des commentaires et validation des formulaires
+                    avec affichage des erreurs en temps réel.
+                </p>
+                <div class="flex gap-1" style="flex-wrap: wrap;">
+                    <span class="badge badge-succes">Articles</span>
+                    <span class="badge badge-succes">Commentaires</span>
+                    <span class="badge badge-succes">Formulaires</span>
+                </div>
+                <div style="margin-top: 1.25rem;">
+                    <a href="/blog" class="btn btn-succes" id="lien-blog">Accéder →</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===== PIED DE PAGE ===== -->
+    <footer class="pied-page">
+        <strong>Chighaly Khairy</strong> — Matricule <strong>C25496</strong> &nbsp;|&nbsp;
+        TP Spring Boot &nbsp;|&nbsp; Java 21 · Spring Boot 3.4.5 · Thymeleaf
+    </footer>
+
+</body>
+</html>

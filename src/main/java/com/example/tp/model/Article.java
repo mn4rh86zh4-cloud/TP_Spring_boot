@@ -20,12 +20,12 @@ public class Article {
 
     @NotBlank(message = "Le titre est obligatoire")
     @Size(min = 3, max = 200, message = "Le titre doit contenir entre 3 et 200 caractères")
-    private String title;
+    private String titre;
 
     @NotBlank(message = "Le contenu est obligatoire")
     @Column(columnDefinition = "TEXT")
-    private String content;
+    private String contenu;
 
     @OneToMany(mappedBy = "article", cascade = CascadeType.ALL)
-    private List<Comment> comments;
+    private List<Commentaire> commentaires;
 }

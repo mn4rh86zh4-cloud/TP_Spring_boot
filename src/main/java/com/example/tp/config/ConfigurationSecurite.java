@@ -16,15 +16,15 @@ import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 @EnableWebSecurity
-public class SecurityConfig {
+public class ConfigurationSecurite {
 
     @Bean
-    public PasswordEncoder passwordEncoder() {
+    public PasswordEncoder encodeurMotDePasse() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain chaineFiltrageSecurite(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
@@ -39,19 +39,19 @@ public class SecurityConfig {
     }
 
     @Bean
-    public UserDetailsService userDetailsService(PasswordEncoder encoder) {
-        UserDetails user = User.builder()
+    public UserDetailsService serviceDetailsUtilisateur(PasswordEncoder encodeur) {
+        UserDetails utilisateur = User.builder()
             .username("user")
-            .password(encoder.encode("password"))
+            .password(encodeur.encode("password"))
             .roles("USER")
             .build();
 
         UserDetails admin = User.builder()
             .username("admin")
-            .password(encoder.encode("password"))
+            .password(encodeur.encode("password"))
             .roles("ADMIN", "USER")
             .build();
 
-        return new InMemoryUserDetailsManager(user, admin);
+        return new InMemoryUserDetailsManager(utilisateur, admin);
     }
 }

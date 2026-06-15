@@ -11,32 +11,32 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import java.util.stream.Collectors;
 
 @ControllerAdvice
-public class GlobalExceptionHandler {
+public class GestionnaireExceptionsGlobal {
 
     @ExceptionHandler(EntityNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String handleEntityNotFound(EntityNotFoundException ex, Model model) {
-        model.addAttribute("errorCode", "404");
-        model.addAttribute("errorMessage", ex.getMessage());
-        return "error";
+    public String gererEntiteIntrouvable(EntityNotFoundException ex, Model model) {
+        model.addAttribute("codeErreur", "404");
+        model.addAttribute("messageErreur", ex.getMessage());
+        return "erreur";
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public String handleValidationErrors(MethodArgumentNotValidException ex, Model model) {
-        String errors = ex.getBindingResult().getFieldErrors().stream()
+    public String gererErreurValidation(MethodArgumentNotValidException ex, Model model) {
+        String erreurs = ex.getBindingResult().getFieldErrors().stream()
             .map(e -> e.getField() + " : " + e.getDefaultMessage())
             .collect(Collectors.joining(", "));
-        model.addAttribute("errorCode", "400");
-        model.addAttribute("errorMessage", "Données invalides : " + errors);
-        return "error";
+        model.addAttribute("codeErreur", "400");
+        model.addAttribute("messageErreur", "Données invalides : " + erreurs);
+        return "erreur";
     }
 
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String handleGenericError(Exception ex, Model model) {
-        model.addAttribute("errorCode", "500");
-        model.addAttribute("errorMessage", "Une erreur interne s'est produite : " + ex.getMessage());
-        return "error";
+    public String gererErreurGenerale(Exception ex, Model model) {
+        model.addAttribute("codeErreur", "500");
+        model.addAttribute("messageErreur", "Une erreur interne s'est produite : " + ex.getMessage());
+        return "erreur";
     }
 }

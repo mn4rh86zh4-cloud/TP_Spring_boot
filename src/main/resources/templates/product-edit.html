@@ -1,45 +1,93 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
 <head>
-    <title>Modifier le Produit</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modifier un produit — TP Spring Boot">
+    <title>Modifier le Produit — TP Spring Boot</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body class="container mt-5">
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/">Accueil</a></li>
-            <li class="breadcrumb-item"><a href="/products">Produits</a></li>
-            <li class="breadcrumb-item active">Modifier</li>
-        </ol>
+<body>
+
+    <!-- ===== BARRE DE NAVIGATION ===== -->
+    <nav class="barre-nav">
+        <a href="/" class="nav-logo">🌿 <span>TP Spring Boot</span></a>
+        <ul class="nav-liens">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/products" class="actif">Produits</a></li>
+            <li><a href="/blog">Blog</a></li>
+        </ul>
     </nav>
 
-    <h1>Modifier le Produit</h1>
+    <main class="conteneur-principal">
 
-    <div class="col-md-6 mt-4">
-        <form th:action="@{'/products/' + ${product.id} + '/edit'}" th:object="${product}" method="post" class="card p-4">
-            <div class="mb-3">
-                <label class="form-label">Nom <span class="text-danger">*</span></label>
-                <input type="text" th:field="*{name}"
-                       th:class="${#fields.hasErrors('name')} ? 'form-control is-invalid' : 'form-control'">
-                <div class="invalid-feedback" th:errors="*{name}"></div>
+        <!-- ===== FIL D'ARIANE ===== -->
+        <nav class="fil-ariane" aria-label="fil-ariane">
+            <a href="/">🏠 Accueil</a>
+            <span class="separateur">/</span>
+            <a href="/products">Produits</a>
+            <span class="separateur">/</span>
+            <span>Modifier</span>
+        </nav>
+
+        <!-- ===== FORMULAIRE ===== -->
+        <div style="max-width: 560px; margin: 0 auto;">
+            <div class="entete-page">
+                <div>
+                    <h1>✏️ Modifier le Produit</h1>
+                    <p>Mettez à jour les informations du produit ci-dessous</p>
+                </div>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Prix <span class="text-danger">*</span></label>
-                <input type="number" step="0.01" th:field="*{price}"
-                       th:class="${#fields.hasErrors('price')} ? 'form-control is-invalid' : 'form-control'">
-                <div class="invalid-feedback" th:errors="*{price}"></div>
+
+            <div class="carte">
+                <form th:action="@{'/products/' + ${produit.id} + '/edit'}"
+                      th:object="${produit}" method="post" id="formulaire-modifier-produit">
+
+                    <div class="groupe-formulaire">
+                        <label class="etiquette" for="nom">Nom <span class="obligatoire">*</span></label>
+                        <input type="text" id="nom" th:field="*{nom}"
+                               th:class="${#fields.hasErrors('nom')} ? 'champ-saisie invalide' : 'champ-saisie'"
+                               placeholder="Nom du produit">
+                        <div class="message-erreur" th:if="${#fields.hasErrors('nom')}">
+                            ⚠ <span th:errors="*{nom}"></span>
+                        </div>
+                    </div>
+
+                    <div class="groupe-formulaire">
+                        <label class="etiquette" for="prix">Prix (€) <span class="obligatoire">*</span></label>
+                        <input type="number" id="prix" step="0.01" th:field="*{prix}"
+                               th:class="${#fields.hasErrors('prix')} ? 'champ-saisie invalide' : 'champ-saisie'"
+                               placeholder="0.00">
+                        <div class="message-erreur" th:if="${#fields.hasErrors('prix')}">
+                            ⚠ <span th:errors="*{prix}"></span>
+                        </div>
+                    </div>
+
+                    <div class="groupe-formulaire">
+                        <label class="etiquette" for="description">Description</label>
+                        <textarea id="description" th:field="*{description}" rows="4"
+                                  th:class="${#fields.hasErrors('description')} ? 'champ-saisie invalide' : 'champ-saisie'"
+                                  placeholder="Description du produit (facultatif)..."></textarea>
+                        <div class="message-erreur" th:if="${#fields.hasErrors('description')}">
+                            ⚠ <span th:errors="*{description}"></span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2" style="margin-top: 1.5rem;">
+                        <button type="submit" class="btn btn-primaire" id="btn-sauvegarder">💾 Sauvegarder</button>
+                        <a href="/products" class="btn btn-secondaire" id="btn-annuler">Annuler</a>
+                    </div>
+
+                </form>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Description</label>
-                <textarea th:field="*{description}"
-                          th:class="${#fields.hasErrors('description')} ? 'form-control is-invalid' : 'form-control'"></textarea>
-                <div class="invalid-feedback" th:errors="*{description}"></div>
-            </div>
-            <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-primary">💾 Sauvegarder</button>
-                <a href="/products" class="btn btn-secondary">Annuler</a>
-            </div>
-        </form>
-    </div>
+        </div>
+
+    </main>
+
+    <!-- ===== PIED DE PAGE ===== -->
+    <footer class="pied-page">
+        <strong>Chighaly Khairy</strong> — Matricule <strong>C25496</strong> &nbsp;|&nbsp; TP Spring Boot
+    </footer>
+
 </body>
 </html>
